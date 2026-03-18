@@ -38,7 +38,7 @@ export async function Footer() {
     const locationsData = await getLocations({ limit: 0 });
     locations = locationsData.docs as Location[];
   } catch (error) {
-    console.error('Error fetching footer data:', error);
+    console.warn('Error fetching footer data:', error);
   }
 
   const socialLinks = config.socialLinks || {};

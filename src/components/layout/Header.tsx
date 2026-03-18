@@ -2,27 +2,37 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     e.preventDefault();
+    setIsMobileMenuOpen(false);
+
+    if (pathname !== '/') {
+      router.push(`/#${sectionId}`);
+      return;
+    }
+
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-    setIsMobileMenuOpen(false);
   };
 
-  const navLinks = [
+  const navLinks: { label: string; id?: string; href?: string }[] = [
     { label: 'Home', id: 'home' },
     { label: 'Venues', id: 'locations' },
     { label: 'Services', id: 'services' },
     { label: 'Players', id: 'players' },
     { label: 'Events', id: 'events' },
     { label: 'Pricing', id: 'pricing' },
+    { label: 'About', href: '/about' },
   ];
 
   return (
@@ -48,18 +58,28 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <a 
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => scrollToSection(e, link.id)}
-                className="relative px-4 py-2 text-white/80 hover:text-white font-medium text-sm transition-all duration-200 group"
-              >
-                {link.label}
-                {/* Hover underline effect */}
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-transparent via-[#CCFF00] to-transparent group-hover:w-full transition-all duration-300" />
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.href ? (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="relative px-4 py-2 text-white/80 hover:text-white font-medium text-sm transition-all duration-200 group"
+                >
+                  {link.label}
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-transparent via-[#CCFF00] to-transparent group-hover:w-full transition-all duration-300" />
+                </Link>
+              ) : (
+                <a 
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => scrollToSection(e, link.id!)}
+                  className="relative px-4 py-2 text-white/80 hover:text-white font-medium text-sm transition-all duration-200 group"
+                >
+                  {link.label}
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-transparent via-[#CCFF00] to-transparent group-hover:w-full transition-all duration-300" />
+                </a>
+              )
+            )}
           </div>
 
           {/* CTA Button & Mobile Menu Toggle */}
@@ -98,16 +118,27 @@ export function Header() {
           }`}
         >
           <div className="bg-[#0a1f14]/95 backdrop-blur-xl rounded-2xl border border-white/10 p-4 space-y-2">
-            {navLinks.map((link) => (
-              <a 
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => scrollToSection(e, link.id)}
-                className="block px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 rounded-xl font-medium transition-all duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.href ? (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 rounded-xl font-medium transition-all duration-200"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a 
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => scrollToSection(e, link.id!)}
+                  className="block px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 rounded-xl font-medium transition-all duration-200"
+                >
+                  {link.label}
+                </a>
+              )
+            )}
             <div className="pt-2 border-t border-white/10">
               <a 
                 href="tel:+9779800000000" 

@@ -1,5 +1,5 @@
-import { Users, Locations, Services, Players, Events, BookedSlots } from './collections';
-import { SystemConfig } from './globals';
+import { Users, Locations, Services, Players, Events, BookedSlots } from './collections/index';
+import { SystemConfig } from './globals/index';
 import { defaultLexical } from './fields/defaultLexical';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import path from 'path';
